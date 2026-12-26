@@ -1,0 +1,72 @@
+import { mcq, conceptual, numerical } from './helpers.js';
+
+export const topics = [
+  { name: 'Kinematics', description: 'Speed, acceleration, free fall and projectile motion.' },
+  { name: "Forces and Newton's Laws", description: "Force, mass, acceleration and action-reaction pairs." },
+  { name: 'Work, Energy and Power', description: 'Kinetic energy, work done and power.' },
+  { name: 'Electricity', description: "Ohm's law, resistor combinations and electrical power." },
+  { name: 'Waves and Optics', description: 'Wave speed and refraction of light.' },
+  { name: 'Thermal Physics', description: 'Heat transfer and specific heat capacity.' },
+];
+
+export default [
+  numerical('phy-kin-01', 'Kinematics', 'easy',
+    'A car starts from rest and accelerates uniformly at 3 m/s² for 5 s. What is its final speed?',
+    'm/s', 15, () => 0 + 3 * 5, 'Use v = u + at with u = 0: v = 0 + 3 × 5 = 15 m/s.'),
+  numerical('phy-kin-02', 'Kinematics', 'medium',
+    'A stone is dropped from rest and falls freely for 3.0 s. Taking g = 9.8 m/s² and ignoring air resistance, how far does it fall?',
+    'm', 44.1, () => 0.5 * 9.8 * 3 ** 2, 'Use s = ut + ½at² with u = 0: s = ½ × 9.8 × 3.0² = 44.1 m.'),
+  numerical('phy-kin-03', 'Kinematics', 'hard',
+    'A ball is thrown at 20 m/s at 30° above the horizontal. Taking g = 10 m/s² and ignoring air resistance, what is its maximum height above the launch point?',
+    'm', 5, () => (20 * Math.sin(Math.PI / 6)) ** 2 / (2 * 10),
+    'The vertical component of the velocity is 20 sin 30° = 10 m/s. At the top vy = 0, so H = vy² / 2g = 10² / 20 = 5 m.'),
+
+  mcq('phy-frc-01', "Forces and Newton's Laws", 'easy',
+    'What is the SI unit of force?', ['newton (N)', 'joule (J)', 'watt (W)', 'pascal (Pa)'], 0,
+    'The newton is the SI unit of force. Joule is energy, watt is power and pascal is pressure.'),
+  numerical('phy-frc-02', "Forces and Newton's Laws", 'easy',
+    'A resultant force acts on a 10 kg mass and gives it an acceleration of 4 m/s². What is the size of the force?',
+    'N', 40, () => 10 * 4, "Newton's second law: F = ma = 10 × 4 = 40 N."),
+  conceptual('phy-frc-03', "Forces and Newton's Laws", 'medium',
+    "A book rests on a table. The Earth's gravitational pull on the book is its weight. Which force is the Newton's-third-law reaction pair of the weight?",
+    ['The upward normal force of the table on the book', 'The gravitational pull of the book on the Earth', 'The downward force of the book on the table', 'The friction between the book and the table'], 1,
+    "A third-law pair acts on two different bodies, is the same type of force and has equal size and opposite direction. The Earth pulls the book down, so the book pulls the Earth up with equal gravitational force. The normal force is paired with the book's push on the table, not with the weight."),
+  numerical('phy-frc-04', "Forces and Newton's Laws", 'hard',
+    'Two masses, 3 kg and 5 kg, hang from the ends of a light string passing over a light, frictionless pulley. Taking g = 10 m/s², what is the magnitude of their acceleration after release from rest?',
+    'm/s²', 2.5, () => ((5 - 3) * 10) / (5 + 3),
+    'For the pair, the net force is (5 − 3)g = 20 N and the total mass is 8 kg, so a = 20 / 8 = 2.5 m/s².'),
+
+  numerical('phy-wep-01', 'Work, Energy and Power', 'medium',
+    'What is the kinetic energy of a 2 kg object moving at 6 m/s?',
+    'J', 36, () => 0.5 * 2 * 6 ** 2, 'KE = ½mv² = ½ × 2 × 6² = 36 J.'),
+  numerical('phy-wep-02', 'Work, Energy and Power', 'medium',
+    'A motor lifts a 50 kg load vertically through 4 m in 10 s at constant speed. Taking g = 10 m/s², what is the useful power output?',
+    'W', 200, () => (50 * 10 * 4) / 10, 'Work done = mgh = 50 × 10 × 4 = 2000 J. Power = work / time = 2000 / 10 = 200 W.'),
+
+  numerical('phy-ele-01', 'Electricity', 'easy',
+    'A potential difference of 12 V is applied across a 4 Ω resistor. What current flows?',
+    'A', 3, () => 12 / 4, "Ohm's law: I = V / R = 12 / 4 = 3 A."),
+  numerical('phy-ele-02', 'Electricity', 'medium',
+    'A 6 Ω resistor and a 3 Ω resistor are connected in parallel. What is their combined resistance?',
+    'Ω', 2, () => 1 / (1 / 6 + 1 / 3), 'For parallel resistors 1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω.'),
+  mcq('phy-ele-03', 'Electricity', 'easy',
+    'Which expression gives the electrical power P delivered to a component with potential difference V across it and current I through it?',
+    ['P = VI', 'P = V / I', 'P = I / V', 'P = V + I'], 0, 'Electrical power is the product of potential difference and current: P = VI (measured in watts).'),
+
+  numerical('phy-wav-01', 'Waves and Optics', 'medium',
+    'A sound wave has a frequency of 500 Hz and a wavelength of 0.68 m. What is its speed?',
+    'm/s', 340, () => 500 * 0.68, 'Wave equation: v = fλ = 500 × 0.68 = 340 m/s.'),
+  conceptual('phy-wav-02', 'Waves and Optics', 'medium',
+    'A ray of light passes from air into glass at an angle to the surface. What happens to it?',
+    ['It bends towards the normal because light travels more slowly in glass', 'It bends away from the normal because light travels more slowly in glass', 'It bends towards the normal because light travels faster in glass', 'It does not bend, but its frequency changes'], 0,
+    'Light slows down when it enters the denser medium (glass), so the ray bends towards the normal. Its frequency stays the same; the wavelength shortens.'),
+
+  numerical('phy-thm-01', 'Thermal Physics', 'medium',
+    'How much heat is needed to raise the temperature of 2 kg of water by 10 °C? (Specific heat capacity of water = 4200 J/(kg·°C).)',
+    'J', 84000, () => 2 * 4200 * 10, 'Q = mcΔT = 2 × 4200 × 10 = 84 000 J.'),
+
+  conceptual('phy-frc-05', "Forces and Newton's Laws", 'hard',
+    'Astronauts inside a spacecraft in a circular orbit around the Earth float and feel weightless. What is the correct explanation?',
+    ['They and the spacecraft are in free fall together; gravity still acts on them', 'There is no gravity at that height above the Earth', "The spacecraft's engines exactly cancel the force of gravity", 'The vacuum outside the spacecraft cancels the force of gravity'], 0,
+    'At orbital height gravity is still strong (roughly 90 % of its value at the surface). The spacecraft and everything in it fall around the Earth with the same acceleration, so there is no contact force between them, which is what weightlessness feels like.'),
+];

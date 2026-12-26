@@ -1,0 +1,28 @@
+{
+  "name": "the-workshop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:logic": "node --test tests/logic.test.mjs tests/quiz.test.mjs tests/engine.test.mjs tests/projects.test.mjs tests/m6.test.mjs tests/security.test.mjs tests/review.test.mjs",
+    "test": "npm run test:logic",
+    "build:engine": "vite build -c vite.engine.config.js",
+    "predev": "npm run build:engine",
+    "prebuild": "npm run build:engine"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "vite": "^8.4.2"
+  }
+}

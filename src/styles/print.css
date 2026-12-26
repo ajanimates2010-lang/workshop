@@ -1,0 +1,19 @@
+/* Print layout for worksheets and answer keys. */
+@page { size: A4; margin: 16mm; }
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  body { background-image: none !important; }
+  .site-header, .site-footer, .mobile-nav, .skip-link, .no-print { display: none !important; }
+  main, .container { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sheet { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; max-width: none !important; box-shadow: none !important; }
+  .sheet-q { break-inside: avoid; page-break-inside: avoid; }
+  .sheet-head { break-after: avoid; }
+
+  /* Nothing prints unless a print mode has been chosen (guards against Ctrl+P from the preview page). */
+  .sheet { display: none !important; }
+  body.print-worksheet .sheet-worksheet,
+  body.print-key .sheet-key,
+  body.print-both .sheet-worksheet,
+  body.print-both .sheet-key { display: block !important; }
+  body.print-both .sheet-worksheet { break-after: page; page-break-after: always; }
+}
