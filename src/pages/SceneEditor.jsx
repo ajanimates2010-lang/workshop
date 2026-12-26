@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { useHistory } from '../editor/useHistory.js';
 import { store } from '../storage/projectStore.js';
@@ -43,6 +43,7 @@ function SceneLoader({ id }) {
   }, [id]);
   if (state.phase === 'loading') return <div className="container section muted" role="status">Opening scene…</div>;
   if (state.phase === 'error') return <div className="container section"><h1>Could not open this scene</h1><p className="field-error" role="alert">{state.error}</p><Link className="btn" to="/studio/projects">Back to My projects</Link></div>;
+  if (state.project.sceneDoc?.level) return <Navigate to={`/studio/level/${id}`} replace />;
   return <SceneEditorContent key={state.project.id} initial={state.project} />;
 }
 

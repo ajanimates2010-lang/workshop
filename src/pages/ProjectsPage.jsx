@@ -100,14 +100,14 @@ export default function ProjectsPage() {
                 {filtered.map((p) => (
                   <article key={p.id} className="card proj-card" data-testid="project">
                     <h2>{p.name}</h2>
-                    <p className="muted">{p.documentType === 'scene' ? 'Visual scene' : TEMPLATES[p.template]?.name || 'Game project'} · edited {when(p.updatedAt)}</p>
+                    <p className="muted">{p.sceneDoc?.level ? 'Tile level' : p.documentType === 'scene' ? 'Visual scene' : TEMPLATES[p.template]?.name || 'Game project'} · edited {when(p.updatedAt)}</p>
                     <p>
                       <span className="badge">{getLicense(p.license.id).label}</span>{' '}
                       {p.exportedAt ? <span className="badge">Exported {when(p.exportedAt)}</span> : <span className="badge soon">Draft</span>}{' '}
                       {p.remixOf && <span className="badge">Remix</span>} {p.publishedAt && <span className="badge">In My games</span>}
                     </p>
                     <div className="dev-actions">
-                      <Link className="btn" to={p.documentType === 'scene' ? `/studio/scene/${p.id}` : `/studio/project/${p.id}`}><Icon name="FolderOpen" size={18} /> Open</Link>
+                      <Link className="btn" to={p.sceneDoc?.level ? `/studio/level/${p.id}` : p.documentType === 'scene' ? `/studio/scene/${p.id}` : `/studio/project/${p.id}`}><Icon name="FolderOpen" size={18} /> Open</Link>
                       {p.documentType !== 'scene' && <button type="button" className="btn ghost" disabled={busy === p.id} onClick={() => exportGame(p)}><Icon name="Download" size={18} /> {busy === p.id ? 'Working…' : 'Export game'}</button>}
                       <button type="button" className="btn ghost" disabled={busy === p.id} onClick={() => duplicate(p)}><Icon name="Copy" size={18} /> Duplicate</button>
                       <button type="button" className="btn ghost" onClick={() => exportProject(p)}><Icon name="FileDown" size={18} /> Project file</button>

@@ -10,11 +10,13 @@ export default function Developers() {
       <div className="page-head">
         <div className="zone-hero">
           <h1>Studio</h1>
-          <p className="lead muted">Pick a template, change how it plays and looks, and test it instantly. Projects save automatically in this browser and export as a ZIP that runs offline.</p>
+          <p className="lead muted">Build a playable 2D or 3D level with blocks, hostiles, moving platforms, quests and an exit door. Your projects save in this browser.</p>
           <p><Link className="btn ghost" to="/studio/projects"><Icon name="FolderOpen" size={18} /> My projects</Link></p>
-          <p><Link className="btn" to="/studio/scene/new"><Icon name="Shapes" size={18} /> Create a scene</Link></p>
+          <p><Link className="btn" to="/studio/level/new"><Icon name="Blocks" size={18} /> Create a level</Link></p>
+          <p><Link className="btn ghost" to="/studio/scene/new"><Icon name="Shapes" size={18} /> Create an advanced scene</Link></p>
         </div>
       </div>
+      <h2>Classic game templates</h2>
       <div className="grid zones">
         {TEMPLATE_LIST.map((t) => (
           <article key={t.id} className="card tpl-card">
@@ -33,7 +35,7 @@ export default function Developers() {
         <ul className="checklist">
           <li><Link to="/explore">Game library</Link> — play and remix built-in examples, or show your own games and favourites.</li>
           <li><Link to="/studio/projects">My projects</Link> — your saved games, drafts, remixes and exports.</li>
-          <li>Inside any editor, the <strong>Component library</strong> applies ready-made characters, backgrounds, colour themes, difficulty presets and sound styles in one click.</li>
+          <li>In the classic game template editor, the <strong>Component library</strong> applies characters, backgrounds, colour themes, difficulty presets and sound styles.</li>
         </ul>
       </section>
     </div>

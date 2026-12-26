@@ -1,0 +1,22 @@
+.level-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 290px); gap: 1rem; align-items: start; padding-bottom: 3rem; }
+.level-workspace, .level-panel { border: 1px solid var(--border, #475569); border-radius: 14px; padding: 1rem; background: var(--surface, transparent); min-width: 0; }
+.level-toolbar, .level-controls { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.level-toolbar { justify-content: space-between; margin-bottom: .8rem; }
+.level-stage { background: #101b2b; border: 1px solid #40556c; border-radius: 10px; overflow: hidden; }
+.level-canvas { display: block; width: 100%; height: clamp(250px, 52vh, 620px); }
+.level-canvas [role="button"] { cursor: crosshair; }
+.level-canvas [role="button"]:hover > rect, .level-canvas polygon[role="button"]:hover { stroke: #fff; stroke-width: 2; }
+.level-canvas:focus-visible, .level-tool:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.level-panel h2 { margin-top: 0; }
+.level-tools { display: grid; gap: .4rem; }
+.level-tool { display: flex; gap: .65rem; align-items: center; text-align: left; border: 1px solid var(--border, #64748b); border-radius: 8px; padding: .5rem; color: inherit; background: transparent; cursor: pointer; }
+.level-tool.active { border-color: #38bdf8; box-shadow: inset 0 0 0 1px #38bdf8; }
+.level-tool small, .level-field small { display: block; color: var(--muted, #94a3b8); font-size: .78rem; }
+.level-swatch { width: 28px; height: 28px; flex: none; display: grid; place-items: center; color: #101827; font-weight: 800; border-radius: 6px; }
+.level-field, .level-name { display: grid; gap: .4rem; }
+.level-field { margin: 1rem 0; font-weight: 600; }
+.level-field input { width: 100%; }
+.level-name { max-width: 340px; }
+.level-controls button { min-width: 44px; touch-action: none; user-select: none; }
+.level-status { font-weight: 600; min-height: 1.5em; }
+@media (max-width: 850px) { .level-layout { grid-template-columns: 1fr; } .level-tools { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } }

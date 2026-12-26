@@ -1,3 +1,5 @@
+import { validateLevel } from '../level/model.js';
+
 const ID = /^[a-z0-9][a-z0-9._:-]{0,79}$/i;
 const HEX = /^#[0-9a-f]{6}$/i;
 const SHAPES = new Set(['rectangle', 'circle', 'triangle', 'text']);
@@ -27,6 +29,8 @@ export function validateSceneDocument(raw) {
   const errors = [];
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, errors: ['Scene document must be an object.'] };
   if (raw.format !== 'workshop-scene' || ![1, 2].includes(raw.version)) errors.push('Unsupported scene document format or version.');
+  const levelCheck = raw.level === undefined ? null : validateLevel(raw.level);
+  if (levelCheck && !levelCheck.ok) errors.push(levelCheck.error);
   if (!Array.isArray(raw.scenes) || raw.scenes.length < 1 || raw.scenes.length > 30) errors.push('A scene project must contain between 1 and 30 scenes.');
   const scenes = Array.isArray(raw.scenes) ? raw.scenes : [];
   const sceneIds = new Set(), objectIds = new Set(), objectScene = new Map();
@@ -97,5 +101,7 @@ export function validateSceneDocument(raw) {
   try { if (JSON.stringify(raw).length > 2_000_000) errors.push('Scene document exceeds the 2 MB limit.'); }
   catch { errors.push('Scene document must contain only JSON data.'); }
   return errors.length ? { ok: false, errors } : { ok: true, document: { format: 'workshop-scene', version: 2, startSceneId: raw.startSceneId, scenes: cleanScenes, events: cleanEvents,
-    metadata: { title: typeof raw.metadata?.title === 'string' ? raw.metadata.title.slice(0, 60) : '' } } };
+    metadata: { title: typeof raw.metadata?.title === 'string' ? raw.metadata.title.slice(0, 60) : '' },
+    ...(levelCheck?.ok ? { level: levelCheck.level } : {}) } };
 }
+

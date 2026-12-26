@@ -21,6 +21,7 @@ const Workspace = lazy(() => import('./pages/Workspace.jsx'));
 const Settings = lazy(() => import('./pages/Settings.jsx'));
 const TopicPage = lazy(() => import('./pages/TopicPage.jsx'));
 const SceneEditor = lazy(() => import('./pages/SceneEditor.jsx'));
+const LevelEditor = lazy(() => import('./pages/LevelEditor.jsx'));
 
 export default function App() {
   return (
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="bored" element={<BoredZone />} />
           <Route path="bored/:gameId" element={<GamePage />} />
           <Route path="studio" element={<Developers />} />
+          <Route path="studio/level/:projectId" element={<LevelEditor />} />
           <Route path="studio/editor/:templateId" element={<GameEditor />} />
           <Route path="studio/project/:projectId" element={<GameEditor />} />
           <Route path="studio/scene/new" element={<SceneEditor />} />
